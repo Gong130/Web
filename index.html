@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>2303班 龚哲炜 网页作品集</title>
+  <meta name="description" content="2303班 龚哲炜 网页作品集：卡片式展示五个单页应用作品。" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    :root{
+      --bg: #f6f7fb;
+      --text: #0f172a;
+      --muted: #64748b;
+      --card: #ffffff;
+      --radius: 16px;
+      --shadow: 0 12px 28px rgba(2,8,23,.08), 0 4px 10px rgba(2,8,23,.06);
+      --ring: 0 0 0 3px rgba(14,165,233,.35);
+      --container: 1100px;
+      --hover-raise: -8px;
+    }
+    html, body { height: 100%; }
+    body { margin: 0; font-family: system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,"PingFang SC","Microsoft YaHei",sans-serif; line-height: 1.6; color: var(--text); background: var(--bg); }
+    .container { width: min(100% - 2rem, var(--container)); margin-inline: auto; }
+
+    header { padding: 2rem 0 1rem; text-align: center; }
+    .title { font-size: clamp(1.4rem, 3.5vw, 2.2rem); margin: 0; }
+    .subtitle { color: var(--muted); margin: .25rem 0 0; font-size: .95rem; }
+
+    .grid { display: grid; gap: 1rem; padding: 1.25rem 0 2rem; grid-template-columns: repeat(4, 1fr); }
+    @media (max-width: 1024px){ .grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 768px){ .grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 520px){ .grid { grid-template-columns: 1fr; } }
+
+    .card { display: grid; grid-template-rows: auto auto; gap: .6rem; background: var(--card); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); text-decoration: none; color: inherit; transition: transform .18s ease, box-shadow .18s ease; }
+    .card:focus-visible { outline: none; box-shadow: var(--shadow), var(--ring); transform: translateY(var(--hover-raise)); }
+    .card:hover { transform: translateY(var(--hover-raise)); box-shadow: 0 18px 36px rgba(2,8,23,.12), 0 6px 14px rgba(2,8,23,.08); }
+    .shot { aspect-ratio: 16 / 10; width: 100%; object-fit: cover; display: block; background: #e2e8f0; }
+    .name { text-align: center; font-weight: 700; padding: .75rem; }
+
+    footer { text-align: center; color: var(--muted); padding: 1.5rem 0 2rem; }
+  </style>
+</head>
+<body>
+  <header class="container" role="banner">
+    <h1 class="title">2303班 龚哲炜 网页作品集</h1>
+    <p class="subtitle">点击卡片进入对应分类作品页面</p>
+  </header>
+
+  <main class="container" role="main">
+    <section class="grid" aria-label="作品分类列表">
+      <!-- 五个应用：mima / Quiz App / Register / the Meal / wait finish -->
+      <a class="card" href="./mima/index.html" target="_blank" rel="noreferrer" aria-label="打开：mima（style.css 3.9KB，index.html 3.0KB，script.js 5.2KB，更新于 2025-10-17 11:13 前后）">
+        <img class="shot" src="https://picsum.photos/seed/mima/800/500" alt="mima 页面截图" />
+        <div class="name">mima</div>
+      </a>
+
+      <a class="card" href="./Quiz App/index.html" target="_blank" rel="noreferrer" aria-label="打开：Quiz App（style.css 2.5KB，index.html 1.7KB，script.js 5.2KB，最后更新时间 2025-10-17 11:09）">
+        <img class="shot" src="https://picsum.photos/seed/quiz/800/500" alt="Quiz App 页面截图" />
+        <div class="name">Quiz App</div>
+      </a>
+
+      <a class="card" href="./Register/index.html" target="_blank" rel="noreferrer" aria-label="打开：Register（style.css 1.5KB，index.html 1.4KB，script.js 2.7KB，更新于 2025-09-26 10:38）">
+        <img class="shot" src="https://picsum.photos/seed/register/800/500" alt="Register 页面截图" />
+        <div class="name">Register</div>
+      </a>
+
+      <a class="card" href="./the Meal/index.html" target="_blank" rel="noreferrer" aria-label="打开：the Meal（style.css 4.7KB，index.html 2.6KB，script.js 5.5KB，最新更新 2025-10-28 11:09 前后）">
+        <img class="shot" src="https://picsum.photos/seed/mealdb/800/500" alt="the Meal 页面截图" />
+        <div class="name">the Meal</div>
+      </a>
+
+      <a class="card" href="./wait finish/index.html" target="_blank" rel="noreferrer" aria-label="打开：wait finish（style.css 4.2KB，index.html 2.0KB，script.js 4.9KB，更新于 2025-10-10 上午-中午）">
+        <img class="shot" src="https://picsum.photos/seed/wait/800/500" alt="wait finish 页面截图" />
+        <div class="name">wait finish</div>
+      </a>
+    </section>
+  </main>
+
+  <footer>© 2025 2303班 龚哲炜</footer>
+</body>
+</html>

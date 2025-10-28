@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>菜谱搜索器 · TheMealDB</title>
+  <meta name="description" content="使用 TheMealDB 第三方接口实现的菜谱搜索与详情浏览。" />
+  <link rel="preconnect" href="https://www.themealdb.com" />
+  <!-- Font Awesome (作业要求) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <div class="brand"><span class="logo" aria-hidden="true"></span><span>菜谱搜索器</span></div>
+      <div class="tip"><i class="fa-solid fa-bowl-food"></i> 搜“chicken / beef / rice”等英文关键词试试</div>
+    </div>
+  </header>
+
+  <main class="container" style="padding: 1rem 0 2rem">
+    <!-- 搜索条 -->
+    <div class="search" role="search">
+      <input id="search-input" class="input" type="search" placeholder="输入菜名（英文），例如 chicken" aria-label="搜索菜名" />
+      <button id="search-btn" class="btn" aria-label="搜索"><i class="fa-solid fa-magnifying-glass"></i> 搜索</button>
+    </div>
+
+    <!-- 提示/错误 -->
+    <div id="error-container" class="hidden" role="alert"></div>
+
+    <!-- 结果标题 -->
+    <h2 id="result-heading"></h2>
+
+    <!-- 菜单网格容器 -->
+    <div id="meals" class="meals-container" aria-live="polite"></div>
+  </main>
+
+  <!-- 详情抽屉 -->
+  <section id="meal-details" class="hidden" aria-modal="true" role="dialog" aria-labelledby="detail-title">
+    <div class="drawer" role="document">
+      <div class="drawer-header">
+        <strong>菜谱详情</strong>
+        <div style="display:flex; gap:.5rem">
+          <button id="back-btn" class="back-btn"><i class="fa-solid fa-arrow-left"></i> 返回</button>
+          <button id="close-btn" class="back-btn" aria-label="关闭详情"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+      </div>
+      <div class="drawer-body">
+        <div class="meal-details-content"><!-- JS 渲染详情 --></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    使用 <a href="https://www.themealdb.com/api.php" target="_blank" rel="noreferrer">TheMealDB API</a> 提供数据
+  </footer>
+
+  <script defer src="./script.js"></script>
+</body>
+</html>
